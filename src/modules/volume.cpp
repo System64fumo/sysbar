@@ -5,16 +5,13 @@ module_volume::module_volume(sysbar* window, const bool& icon_on_start) : module
 	volume_icons[0] = "audio-volume-low-symbolic";
 	volume_icons[1] = "audio-volume-medium-symbolic";
 	volume_icons[2] = "audio-volume-high-symbolic";
-	label_info.hide();
+	apply_show_config("volume", true, false);
 
 	if (!sys_wp.connected) {
 		std::fprintf(stderr, "Module 'volume' failed to load\n");
 		hide();
 		return;
 	}
-
-	if (win->config_main["volume"]["show-label"] == "true")
-		label_info.show();
 
 	std::string cfg_layout = win->config_main["volume"]["widget-layout"];
 	if (!cfg_layout.empty()) {

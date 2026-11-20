@@ -5,12 +5,10 @@
 
 module_battery::module_battery(sysbar* window, const bool& icon_on_start) : module(window, icon_on_start) {
 	add_css_class("module_battery");
-	
+	apply_show_config("battery", true, false);
+
 	image_icon.set_from_icon_name("battery-missing-symbolic"); // Fallback
 	label_info.set_text("No battery detected"); // Fallback
-
-	if (win->config_main["battery"]["show-label"] != "true")
-		label_info.hide();
 
 	setup_control();
 

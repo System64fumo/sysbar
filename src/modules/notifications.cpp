@@ -226,7 +226,7 @@ module_notifications::module_notifications(sysbar* window, const bool& icon_on_s
 	add_css_class("module_notifications");
 	image_icon.set_from_icon_name("notification-symbolic");
 	set_tooltip_text("No notifications");
-	label_info.hide();
+	apply_show_config("notification", true, false);
 	
 	std::string cfg_cmd = win->config_main["notification"]["command"];
 	if (!cfg_cmd.empty()) command = cfg_cmd;

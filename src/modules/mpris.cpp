@@ -190,12 +190,7 @@ static void player_vanished(PlayerctlPlayerManager* manager, PlayerctlPlayerName
 
 module_mpris::module_mpris(sysbar *window, const bool &icon_on_start) : module(window, icon_on_start), player(nullptr) {
 	add_css_class("module_mpris");
-
-	if (win->config_main["mpris"]["show-icon"] != "true")
-		image_icon.hide();
-
-	if (win->config_main["mpris"]["show-label"] != "true")
-		label_info.hide();
+	apply_show_config("mpris", true, true);
 
 	std::string cfg_layout = win->config_main["mpris"]["widget-layout"];
 	if (!cfg_layout.empty()) {

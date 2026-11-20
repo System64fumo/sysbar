@@ -6,15 +6,12 @@ module_menu::module_menu(sysbar* window, const bool& icon_on_start) : module(win
 	add_css_class("module_menu");
 
 	// TODO: Add option to set other icons maybe even images?
-	if (win->config_main["menu"]["show-icon"] == "true")
+	apply_show_config("menu", true, false);
+	if (image_icon.get_visible())
 		image_icon.set_from_icon_name(win->config_main["menu"]["icon-name"]);
-	else
-		image_icon.hide();
 
-	if (win->config_main["menu"]["show-label"] == "true")
+	if (label_info.get_visible())
 		label_info.set_text(win->config_main["menu"]["label-text"]);
-	else
-		label_info.hide();
 
 	// Custom on_clicked handle
 	gesture_click = Gtk::GestureClick::create();

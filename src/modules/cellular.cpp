@@ -7,14 +7,7 @@ module_cellular::module_cellular(sysbar* window, const bool& icon_on_start) : mo
 	image_icon.set_from_icon_name("network-cellular-acquiring-symbolic");
 	label_info.set_text("0");
 
-
-	if (win->config_main["cellular"]["show-icon"] != "true") {
-		image_icon.hide();
-			label_info.set_margin_end(win->size / 3);
-	}
-
-	if (win->config_main["cellular"]["show-label"] != "true")
-		label_info.hide();
+	apply_show_config("cellular", true, false);
 
 	setup();
 }

@@ -20,8 +20,7 @@ static bool get_bool(const Glib::VariantBase& v) {
 
 module_bluetooth::module_bluetooth(sysbar* win, const bool& show_icon) : module(win, show_icon) {
 	add_css_class("module_bluetooth");
-	label_info.hide();
-	image_icon.hide();
+	apply_show_config("bluetooth", false, false);
 
 	#ifdef MODULE_CONTROLS
 	if (win->box_controls)

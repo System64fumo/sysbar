@@ -8,6 +8,7 @@
 module_clock::module_clock(sysbar* window, const bool& icon_on_start) : module(window, icon_on_start) {
 	add_css_class("module_clock");
 	image_icon.set_from_icon_name("preferences-system-time-symbolic");
+	apply_show_config("clock");
 
 	std::string cfg_label_format = win->config_main["clock"]["label-format"];
 	if (!cfg_label_format.empty())

@@ -16,13 +16,7 @@ module_backlight::module_backlight(sysbar* window, const bool& icon_on_start) : 
 	if (!cfg_bl_path.empty())
 		backlight_path = cfg_bl_path;
 
-	if (win->config_main["backlight"]["show-icon"] != "true") {
-		image_icon.hide();
-		label_info.set_margin_end(win->size / 3);
-	}
-
-	if (win->config_main["backlight"]["show-label"] != "true")
-		label_info.hide();
+	apply_show_config("backlight", true, true);
 
 	std::string cfg_layout = win->config_main["backlight"]["widget-layout"];
 	if (!cfg_layout.empty()) {

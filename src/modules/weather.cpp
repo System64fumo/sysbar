@@ -11,7 +11,7 @@
 module_weather::module_weather(sysbar* window, const bool& icon_on_start) : module(window, icon_on_start) {
 	add_css_class("module_weather");
 	image_icon.set_from_icon_name("content-loading-symbolic");
-	label_info.hide();
+	apply_show_config("weather");
 
 	std::string cfg_url = win->config_main["weather"]["url"];
 	if (!cfg_url.empty())
@@ -126,7 +126,6 @@ void module_weather::update_info() {
 		image_icon.set_from_icon_name("weather-none-available-symbolic");
 
 	set_tooltip_text(weather_info_current.weatherDesc);
-	label_info.show();
 }
 
 void module_weather::download_file() {
